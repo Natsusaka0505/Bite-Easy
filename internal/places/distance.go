@@ -1,0 +1,21 @@
+package places
+
+import "math"
+
+// haversine 回傳兩個經緯度之間的直線距離（公尺）。
+// 用於計算餐廳離用戶位置的距離，供推薦引擎打分。
+func haversine(lat1, lng1, lat2, lng2 float64) float64 {
+	const earthRadiusM = 6371000.0
+
+	φ1 := lat1 * math.Pi / 180
+	φ2 := lat2 * math.Pi / 180
+	Δφ := (lat2 - lat1) * math.Pi / 180
+	Δλ := (lng2 - lng1) * math.Pi / 180
+
+	a := math.Sin(Δφ/2)*math.Sin(Δφ/2) +
+		math.Cos(φ1)*math.Cos(φ2)*
+			math.Sin(Δλ/2)*math.Sin(Δλ/2)
+	c := 2 * math.Atan2(math.Sqrt(a), math.Sqrt(1-a))
+
+	return earthRadiusM * c
+}

@@ -1,0 +1,30 @@
+# Secrets — 絕對不要進 Git
+.env
+.env.*
+!.env.local.example
+
+# Go
+*.exe
+*.test
+*.out
+/server
+/bin/
+/dist/
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+
+# Docker 本地資料
+postgres_data/
+redis_data/
+
+#claude
+CLAUDE.md
+.claude/
